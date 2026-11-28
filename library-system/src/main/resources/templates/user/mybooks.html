@@ -1,0 +1,19 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('My borrowings')}"></head>
+<body><nav th:replace="~{fragments :: userNav('mine')}"></nav>
+<div class="container py-4">
+<h1 class="h3 mb-3">My borrowings</h1>
+<div th:replace="~{fragments :: flash}"></div>
+<div class="panel"><h2 class="h5 mb-3">On loan now</h2><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th><th>Fine so far</th><th></th></tr></thead><tbody>
+<tr th:each="t : ${active}"><td th:text="${t.book.title}"></td><td th:text="${t.borrowDate}"></td><td th:text="${t.expectedReturnDate}"></td>
+<td><span class="badge" th:classappend="'badge-'+${t.displayStatus}" th:text="${t.displayStatus}"></span></td>
+<td th:text="${t.currentFine > 0} ? ('₱' + ${#numbers.formatDecimal(t.currentFine,1,2)}) : '-'"></td>
+<td class="text-end"><form method="post" th:action="@{/user/return/{id}(id=${t.id})}"><button class="btn btn-sm btn-navy">Return book</button></form></td></tr>
+<tr th:if="${#lists.isEmpty(active)}"><td colspan="6" class="text-center text-muted py-4">You have no books on loan. Browse books to borrow one.</td></tr>
+</tbody></table></div></div>
+<div class="panel"><h2 class="h5 mb-3">Returned</h2><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Book</th><th>Borrowed</th><th>Returned</th><th>Fine</th></tr></thead><tbody>
+<tr th:each="t : ${past}"><td th:text="${t.book.title}"></td><td th:text="${t.borrowDate}"></td><td th:text="${t.actualReturnDate}"></td><td th:text="${t.fine > 0} ? ('₱' + ${#numbers.formatDecimal(t.fine,1,2)}) : '-'"></td></tr>
+<tr th:if="${#lists.isEmpty(past)}"><td colspan="4" class="text-center text-muted py-4">No returned books yet.</td></tr>
+</tbody></table></div></div>
+</div></body></html>

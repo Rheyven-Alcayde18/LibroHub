@@ -1,0 +1,14 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Return books')}"></head>
+<body><div class="shell"><aside th:replace="~{fragments :: adminSidebar('returns')}"></aside>
+<main><h1 class="h3 mb-3">Return books</h1><div th:replace="~{fragments :: flash}"></div>
+<form class="row g-2 mb-3" method="get" action="/admin/returns">
+  <div class="col-md-9"><input class="form-control" name="q" th:value="${q}" placeholder="Search borrower, book title or transaction ID"></div>
+  <div class="col-md-3"><button class="btn btn-outline-dark w-100">Search</button></div></form>
+<div class="panel"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>#</th><th>Book</th><th>Borrower</th><th>Due</th><th>Status</th><th>Fine so far</th><th></th></tr></thead><tbody>
+<tr th:each="t : ${active}"><td th:text="${t.id}"></td><td th:text="${t.book.title}"></td><td th:text="${t.borrower.fullName}"></td><td th:text="${t.expectedReturnDate}"></td>
+<td><span class="badge" th:classappend="'badge-'+${t.displayStatus}" th:text="${t.displayStatus}"></span></td>
+<td th:text="${t.currentFine > 0} ? ('₱' + ${#numbers.formatDecimal(t.currentFine,1,2)} + ' (' + ${t.daysLate} + ' days late)') : '-'"></td>
+<td class="text-end"><form method="post" th:action="@{/admin/returns/{id}(id=${t.id})}"><button class="btn btn-sm btn-navy"><i class="bi bi-box-arrow-in-left"></i> Return book</button></form></td></tr>
+<tr th:if="${#lists.isEmpty(active)}"><td colspan="7" class="text-center text-muted py-4">Nothing to return.</td></tr>
+</tbody></table></div></div></main></div></body></html>

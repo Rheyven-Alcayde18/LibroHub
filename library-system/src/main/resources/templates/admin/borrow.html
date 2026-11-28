@@ -1,0 +1,27 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Borrow books')}"></head>
+<body><div class="shell"><aside th:replace="~{fragments :: adminSidebar('borrow')}"></aside>
+<main><h1 class="h3 mb-3">Borrow books</h1><div th:replace="~{fragments :: flash}"></div>
+<div class="panel"><form class="row g-3" method="post" action="/admin/borrow">
+  <div class="col-md-6"><label class="form-label">Borrower</label><select class="form-select" name="borrowerId" id="bsel" required><option value="">Select a borrower</option>
+    <option th:each="b : ${borrowers}" th:value="${b.id}" th:attr="data-days=${b.loanDays}" th:text="${b.borrowerCode} + ' - ' + ${b.fullName} + ' (' + ${b.borrowerType} + ', max ' + ${b.maxBooks} + ' books)'"></option></select></div>
+  <div class="col-md-6"><label class="form-label">Available book</label><select class="form-select" name="bookId" required><option value="">Select a book</option>
+    <option th:each="b : ${books}" th:value="${b.id}" th:text="${b.title} + ' (' + ${b.availableCopies} + ' left)'"></option></select></div>
+  <div class="col-md-4"><label class="form-label">Borrowing date</label><input class="form-control" type="date" name="borrowDate" id="bdate" th:value="${today}" required></div>
+  <div class="col-md-4"><label class="form-label">Due date (set by borrower type)</label><input class="form-control" id="dueView" readonly placeholder="Select a borrower"></div>
+  <div class="col-md-4 d-flex align-items-end"><button class="btn btn-navy w-100"><i class="bi bi-box-arrow-right"></i> Borrow book</button></div>
+</form></div>
+<div class="panel"><h2 class="h5 mb-3">Active borrowings</h2><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>#</th><th>Book</th><th>Borrower</th><th>Borrowed</th><th>Due</th><th>Status</th></tr></thead><tbody>
+<tr th:each="t : ${active}"><td th:text="${t.id}"></td><td th:text="${t.book.title}"></td><td th:text="${t.borrower.fullName}"></td><td th:text="${t.borrowDate}"></td><td th:text="${t.expectedReturnDate}"></td>
+<td><span class="badge" th:classappend="'badge-'+${t.displayStatus}" th:text="${t.displayStatus}"></span></td></tr>
+<tr th:if="${#lists.isEmpty(active)}"><td colspan="6" class="text-center text-muted py-4">No active borrowings.</td></tr>
+</tbody></table></div></div></main></div>
+<script>
+function upd(){
+  const o = document.getElementById('bsel').selectedOptions[0], out = document.getElementById('dueView'), d = o ? o.dataset.days : null;
+  if (!d) { out.value = ''; return; }
+  const dt = new Date(document.getElementById('bdate').value + 'T00:00:00'); dt.setDate(dt.getDate() + parseInt(d));
+  out.value = dt.getFullYear() + '-' + String(dt.getMonth()+1).padStart(2,'0') + '-' + String(dt.getDate()).padStart(2,'0') + '  (' + d + ' days)';
+}
+document.getElementById('bsel').addEventListener('change', upd); document.getElementById('bdate').addEventListener('change', upd);
+</script></body></html>

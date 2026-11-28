@@ -1,0 +1,18 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Transaction history')}"></head>
+<body><div class="shell"><aside th:replace="~{fragments :: adminSidebar('history')}"></aside>
+<main><h1 class="h3 mb-3">Transaction history</h1>
+<form class="row g-2 mb-3" method="get" action="/admin/history">
+  <input type="hidden" name="borrowerId" th:if="${borrowerId}" th:value="${borrowerId}">
+  <div class="col-md-6"><input class="form-control" name="q" th:value="${q}" placeholder="Search borrower, book title or transaction ID"></div>
+  <div class="col-md-3"><select class="form-select" name="status"><option value="">All statuses</option>
+    <option value="Borrowed" th:selected="${status=='Borrowed'}">Borrowed</option>
+    <option value="Overdue" th:selected="${status=='Overdue'}">Overdue</option>
+    <option value="Returned" th:selected="${status=='Returned'}">Returned</option></select></div>
+  <div class="col-md-3"><button class="btn btn-outline-dark w-100">Filter</button></div></form>
+<div class="panel"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>#</th><th>Borrower</th><th>Book</th><th>Borrowed</th><th>Due</th><th>Returned</th><th>Status</th><th>Fine</th></tr></thead><tbody>
+<tr th:each="t : ${rows}"><td th:text="${t.id}"></td><td th:text="${t.borrower.fullName}"></td><td th:text="${t.book.title}"></td><td th:text="${t.borrowDate}"></td><td th:text="${t.expectedReturnDate}"></td>
+<td th:text="${t.actualReturnDate} ?: '-'"></td><td><span class="badge" th:classappend="'badge-'+${t.displayStatus}" th:text="${t.displayStatus}"></span></td>
+<td th:text="${t.currentFine > 0} ? ('₱' + ${#numbers.formatDecimal(t.currentFine,1,2)}) : '-'"></td></tr>
+<tr th:if="${#lists.isEmpty(rows)}"><td colspan="8" class="text-center text-muted py-4">No transactions match.</td></tr>
+</tbody></table></div></div></main></div></body></html>

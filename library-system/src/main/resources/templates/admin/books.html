@@ -1,0 +1,77 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Books')}"></head>
+<body><div class="shell"><aside th:replace="~{fragments :: adminSidebar('books')}"></aside>
+<main>
+<div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3 m-0">Books</h1>
+<button class="btn btn-navy" onclick="openForm()"><i class="bi bi-plus-lg"></i> Add book</button></div>
+<div th:replace="~{fragments :: flash}"></div>
+<form class="filter-bar" method="get" action="/admin/books">
+  <div class="search-box"><i class="bi bi-search"></i><input class="form-control" name="q" th:value="${q}" placeholder="Search title, author, ISBN or category" autocomplete="off" aria-label="Search books" data-filter-input></div>
+  <select class="form-select" name="cat" aria-label="Filter by category" onchange="this.form.submit()"><option value="">All categories</option>
+    <option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c==cat}"></option></select>
+  <select class="form-select" aria-label="Filter by status" data-filter-status><option value="">All statuses</option><option value="Available">Available</option><option value="Borrowed">Borrowed</option></select>
+  <button class="btn btn-outline-dark">Search</button>
+</form>
+<p class="result-count"><b data-filter-count th:text="${#lists.size(books)}">0</b> books shown. Type to filter instantly.</p>
+<div class="panel"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Cover</th><th>Title</th><th>Author</th><th>ISBN</th><th>Category</th><th>Copies</th><th>Status</th><th></th></tr></thead><tbody>
+<tr th:each="b : ${books}" data-filter-item th:data-search="${#strings.toLowerCase(b.title + ' ' + b.author + ' ' + b.isbn + ' ' + b.category)}" th:data-status="${b.status}">
+  <td><img th:src="${b.displayCoverUrl}" th:alt="${b.title} + ' cover'" class="admin-book-cover" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='/img/book-placeholder.svg'"></td>
+  <td th:text="${b.title}"></td><td th:text="${b.author}"></td><td th:text="${b.isbn}"></td><td th:text="${b.category}"></td>
+  <td th:text="${b.availableCopies} + ' / ' + ${b.totalCopies}"></td>
+  <td><span class="badge" th:classappend="'badge-'+${b.status}" th:text="${b.status}"></span></td>
+  <td class="text-end text-nowrap">
+    <button class="btn btn-sm btn-outline-primary" th:attr="data-b=${b.id}+'|'+${b.title}+'|'+${b.author}+'|'+${b.isbn}+'|'+${b.category}+'|'+${b.publisher}+'|'+${b.publicationYear}+'|'+${b.totalCopies}" th:data-cover="${b.coverImagePath}" onclick="openForm(this.dataset.b, this.dataset.cover)"><i class="bi bi-pencil"></i> Edit</button>
+    <form class="d-inline" method="post" th:action="@{/admin/books/{id}/delete(id=${b.id})}" onsubmit="return confirm('Delete this book?')"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i> Delete</button></form>
+  </td></tr>
+<tr th:if="${#lists.isEmpty(books)}"><td colspan="8" class="text-center text-muted py-4">No books found.</td></tr>
+<tr data-filter-empty hidden><td colspan="8" class="text-center text-muted py-4">No books match your search.</td></tr>
+</tbody></table></div></div></main></div>
+<div class="modal fade" id="bookModal" tabindex="-1"><div class="modal-dialog"><form class="modal-content" method="post" action="/admin/books/save" enctype="multipart/form-data">
+  <div class="modal-header"><h2 class="h5 modal-title" id="mt">Add book</h2><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <div class="modal-body row g-3"><input type="hidden" name="id" id="f0">
+    <div class="col-12"><label class="form-label">Book cover image</label>
+      <input class="form-control" type="file" name="coverImage" id="coverImage" accept="image/jpeg,image/png,image/webp"><div class="form-text">Upload JPG, PNG, or WEBP (max 5 MB)…</div>
+      <input class="form-control mt-2" type="url" name="coverImageUrl" id="coverImageUrl" maxlength="255" placeholder="https://example.com/cover.jpg"><div class="form-text">…or paste an image link. If you do both, the uploaded file is used. When editing, leave both empty to keep the current cover.</div>
+      <div class="form-check mt-2 d-none" id="removeCoverWrap"><input class="form-check-input" type="checkbox" name="removeCover" value="true" id="removeCover"><label class="form-check-label" for="removeCover">Remove current cover</label></div><div class="cover-preview-wrap mt-2"><img id="coverPreview" class="cover-preview d-none" alt="Selected book cover preview"><span id="coverPreviewEmpty" class="text-muted small">No cover selected. A placeholder will be shown.</span></div></div>
+    <div class="col-12"><label class="form-label">Title</label><input class="form-control" name="title" id="f1" required></div>
+    <div class="col-6"><label class="form-label">Author</label><input class="form-control" name="author" id="f2" required></div>
+    <div class="col-6"><label class="form-label">ISBN</label><input class="form-control" name="isbn" id="f3" required></div>
+    <div class="col-6"><label class="form-label">Category</label><input class="form-control" name="category" id="f4" required></div>
+    <div class="col-6"><label class="form-label">Publisher</label><input class="form-control" name="publisher" id="f5"></div>
+    <div class="col-6"><label class="form-label">Publication year</label><input class="form-control" type="number" name="publicationYear" id="f6" required></div>
+    <div class="col-6"><label class="form-label">Number of copies</label><input class="form-control" type="number" min="1" name="totalCopies" id="f7" required></div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-navy">Save book</button></div>
+</form></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function openForm(data, cover){
+  const v = data ? data.split('|') : ['','','','','','','',''];
+  for (let i=0;i<8;i++) document.getElementById('f'+i).value = v[i];
+  document.getElementById('mt').textContent = data ? 'Edit book' : 'Add book';
+  document.getElementById('coverImage').value = '';
+  const isLink = /^https?:\/\//i.test(cover || '');
+  document.getElementById('coverImageUrl').value = isLink ? cover : '';
+  document.getElementById('removeCover').checked = false;
+  document.getElementById('removeCoverWrap').classList.toggle('d-none', !cover);
+  showCoverPreview(cover || '');
+  new bootstrap.Modal(document.getElementById('bookModal')).show();
+}
+document.getElementById('coverImage').addEventListener('change', function(){
+  const file = this.files && this.files[0];
+  if (file) showCoverPreview(URL.createObjectURL(file));
+});
+document.getElementById('coverImageUrl').addEventListener('input', function(){
+  if (!document.getElementById('coverImage').files.length) showCoverPreview(this.value.trim());
+});
+document.getElementById('removeCover').addEventListener('change', function(){
+  if (this.checked) showCoverPreview('');
+});
+function showCoverPreview(src){
+  const img = document.getElementById('coverPreview');
+  const empty = document.getElementById('coverPreviewEmpty');
+  img.onerror = () => { img.classList.add('d-none'); empty.classList.remove('d-none'); };
+  if (src) { img.src = src; img.classList.remove('d-none'); empty.classList.add('d-none'); }
+  else { img.removeAttribute('src'); img.classList.add('d-none'); empty.classList.remove('d-none'); }
+}
+</script></body></html>

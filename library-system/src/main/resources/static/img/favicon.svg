@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LibroHub">
+  <rect width="64" height="64" rx="14" fill="#14213d"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="#c9a227" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M32 19c-5.5-3.6-12.5-4.6-20-3.4v29.5c7.5-1.2 14.500-.2 20 3.400 5.500-3.600 12.500-4.600 20-3.400V15.600C44.500 14.400 37.500 15.400 32 19z" fill="#e6c66a"/>
+  <path d="M32 19v29.500" stroke="#14213d" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M17 24.500c4.200-.6 8.200-.1 11.500 1.800M17 30.500c4.200-.6 8.200-.1 11.500 1.800M17 36.500c4.200-.6 8.200-.1 11.500 1.800M35.500 26.300c3.300-1.900 7.300-2.400 11.500-1.800M35.500 32.300c3.300-1.900 7.300-2.400 11.500-1.800M35.500 38.300c3.300-1.900 7.300-2.400 11.500-1.800" fill="none" stroke="#14213d" stroke-width="1.7" stroke-linecap="round" opacity=".5"/>
+</svg>

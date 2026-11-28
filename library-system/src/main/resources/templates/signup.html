@@ -1,0 +1,27 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Sign up')}"></head>
+<body><div class="auth-page">
+  <section class="auth-showcase"><a class="auth-brand" href="/login"><img class="brand-logo" th:src="@{/img/favicon.svg}" alt=""> LibroHub</a><div class="showcase-content"><span class="eyebrow">JOIN THE LIBRARY</span><h1>Your next favorite book is waiting.</h1><p>Create a free member account to browse the collection, borrow titles, and keep track of your due dates in one place.</p><div class="showcase-note"><i class="bi bi-quote"></i><span>“So many books, so little time.”</span></div></div><div class="showcase-footer"><span><i class="bi bi-bookmark-star"></i> READ · LEARN · GROW</span><span>LIBROHUB LIBRARY</span></div></section>
+  <main class="auth-main scroll"><div class="auth-form-wrap wide"><div class="mobile-auth-brand"><img class="brand-logo" th:src="@{/img/favicon.svg}" alt=""> LibroHub</div><span class="eyebrow">NEW MEMBER</span><h2>Create your account</h2><p class="auth-subtitle">Sign up to browse and borrow books.</p>
+    <div class="alert alert-danger" th:if="${err}" th:text="${err}"></div>
+    <form method="post" action="/signup" class="auth-form">
+      <label class="form-label" for="fullName">Full name</label>
+      <div class="auth-input"><i class="bi bi-person"></i><input id="fullName" name="fullName" placeholder="Maria Santos" autocomplete="name" required autofocus></div>
+      <div class="auth-row">
+        <div><label class="form-label" for="email">Email</label><div class="auth-input"><i class="bi bi-envelope"></i><input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required></div></div>
+        <div><label class="form-label" for="contactNumber">Contact number</label><div class="auth-input"><i class="bi bi-telephone"></i><input id="contactNumber" name="contactNumber" type="tel" placeholder="09XX XXX XXXX" autocomplete="tel" required></div></div>
+      </div>
+      <div class="auth-row">
+        <div><label class="form-label" for="address">Address</label><div class="auth-input"><i class="bi bi-geo-alt"></i><input id="address" name="address" placeholder="City, Province" autocomplete="street-address" required></div></div>
+        <div><label class="form-label" for="type">I am a</label><div class="auth-input"><i class="bi bi-mortarboard"></i><select id="type" name="type"><option value="student">Student</option><option value="guest">Guest</option></select></div></div>
+      </div>
+      <label class="form-label" for="username">Username</label>
+      <div class="auth-input"><i class="bi bi-at"></i><input id="username" name="username" placeholder="Choose a username" autocomplete="username" required></div>
+      <div class="auth-row">
+        <div><label class="form-label" for="password">Password</label><div class="auth-input"><i class="bi bi-lock"></i><input id="password" type="password" name="password" minlength="6" placeholder="At least 6 characters" autocomplete="new-password" required><button type="button" class="pw-toggle" data-toggle-password="password" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button></div></div>
+        <div><label class="form-label" for="confirm">Confirm password</label><div class="auth-input"><i class="bi bi-shield-lock"></i><input id="confirm" type="password" name="confirm" minlength="6" data-match="password" placeholder="Repeat password" autocomplete="new-password" required><button type="button" class="pw-toggle" data-toggle-password="confirm" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button></div></div>
+      </div>
+      <button class="btn btn-navy w-100 auth-submit">Create account <i class="bi bi-arrow-right ms-1"></i></button>
+    </form>
+    <p class="auth-switch">Already a member? <a href="/login">Log in</a></p>
+  </div><div class="auth-bottom">© 2026 LibroHub Library · Your next chapter starts here.</div></main>
+</div></body></html>

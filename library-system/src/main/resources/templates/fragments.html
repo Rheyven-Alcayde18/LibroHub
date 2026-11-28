@@ -1,0 +1,38 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><body>
+<head th:fragment="head(title)">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' - LibroHub'">LibroHub</title>
+  <link rel="icon" type="image/svg+xml" th:href="@{/img/favicon.svg}">
+  <link rel="apple-touch-icon" th:href="@{/img/favicon.svg}">
+  <meta name="theme-color" content="#14213d">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<aside th:fragment="adminSidebar(active)" class="side">
+  <div class="brand"><img class="brand-logo" th:src="@{/img/favicon.svg}" alt=""> <span>LibroHub <small class="d-block text-white-50">Admin console</small></span></div>
+  <a href="/admin" th:classappend="${active=='dashboard'} ? 'on'"><i class="bi bi-grid"></i> Dashboard</a>
+  <a href="/admin/books" th:classappend="${active=='books'} ? 'on'"><i class="bi bi-journal-bookmark"></i> Books</a>
+  <a href="/admin/borrowers" th:classappend="${active=='borrowers'} ? 'on'"><i class="bi bi-people"></i> Borrowers</a>
+  <a href="/admin/borrow" th:classappend="${active=='borrow'} ? 'on'"><i class="bi bi-box-arrow-right"></i> Borrow books</a>
+  <a href="/admin/returns" th:classappend="${active=='returns'} ? 'on'"><i class="bi bi-box-arrow-in-left"></i> Return books</a>
+  <a href="/admin/overdue" th:classappend="${active=='overdue'} ? 'on'"><i class="bi bi-exclamation-triangle"></i> Overdue &amp; fines</a>
+  <a href="/admin/history" th:classappend="${active=='history'} ? 'on'"><i class="bi bi-clock-history"></i> Transaction history</a>
+  <div class="who"><div><i class="bi bi-person-circle"></i> <span th:text="${session.account.username}"></span></div>
+    <form method="post" action="/logout" class="mt-2"><button class="btn btn-sm btn-outline-light"><i class="bi bi-box-arrow-left"></i> Log out</button></form></div>
+</aside>
+<nav th:fragment="userNav(active)" class="topnav"><div class="container">
+  <span class="brand"><img class="brand-logo" th:src="@{/img/favicon.svg}" alt=""> LibroHub</span>
+  <a href="/user" th:classappend="${active=='browse'} ? 'on'">Browse books</a>
+  <a href="/user/my-books" th:classappend="${active=='mine'} ? 'on'">My borrowings</a>
+  <div class="right"><a class="profile-link" href="/user/profile" th:classappend="${active=='profile'} ? 'on'" title="View and edit profile"><i class="bi bi-person-circle"></i> <span th:text="${session.account.username}"></span> <i class="bi bi-chevron-down small"></i></a>
+    <form method="post" action="/logout"><button class="btn btn-sm btn-outline-light">Log out</button></form></div>
+</div></nav>
+<div th:fragment="flash">
+  <div class="app-toast success-toast" th:if="${msg}" role="status"><span class="toast-icon"><i class="bi bi-check-lg"></i></span><div><strong>All done!</strong><p th:text="${msg}">Success message</p></div><button type="button" class="toast-close" aria-label="Close" onclick="this.parentElement.remove()"><i class="bi bi-x-lg"></i></button></div>
+  <div class="app-toast error-toast" th:if="${err}" role="alert"><span class="toast-icon"><i class="bi bi-exclamation-lg"></i></span><div><strong>Something went wrong</strong><p th:text="${err}">Error message</p></div><button type="button" class="toast-close" aria-label="Close" onclick="this.parentElement.remove()"><i class="bi bi-x-lg"></i></button></div>
+  <script th:if="${msg != null or err != null}">(function(){var toast=document.querySelector('.app-toast');if(toast){setTimeout(function(){toast.classList.add('toast-hide');setTimeout(function(){if(toast.parentNode)toast.remove();},350);},5500);}})();</script>
+</div>
+</body></html>

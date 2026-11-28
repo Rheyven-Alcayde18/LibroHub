@@ -1,0 +1,12 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Overdue and fines')}"></head>
+<body><div class="shell"><aside th:replace="~{fragments :: adminSidebar('overdue')}"></aside>
+<main><h1 class="h3 mb-3">Overdue books &amp; fines</h1><div th:replace="~{fragments :: flash}"></div>
+<div class="alert alert-warning">Overdue loans: <b th:text="${#lists.size(rows)}">0</b> &middot; Total fines so far: <b th:text="'₱' + ${#numbers.formatDecimal(totalFines,1,2)}">₱0.00</b></div>
+<div class="panel"><div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>#</th><th>Borrower</th><th>Type</th><th>Book</th><th>Due</th><th>Days late</th><th>Rate / day</th><th>Fine</th><th></th></tr></thead><tbody>
+<tr th:each="t : ${rows}"><td th:text="${t.id}"></td><td th:text="${t.borrower.fullName}"></td><td th:text="${t.borrower.borrowerType}"></td><td th:text="${t.book.title}"></td>
+<td th:text="${t.expectedReturnDate}"></td><td><span class="badge badge-Overdue" th:text="${t.daysLate}"></span></td>
+<td th:text="'₱' + ${#numbers.formatDecimal(t.borrower.finePerDay,1,0)}"></td><td><b th:text="'₱' + ${#numbers.formatDecimal(t.currentFine,1,2)}"></b></td>
+<td class="text-end"><form method="post" th:action="@{/admin/returns/{id}(id=${t.id})}"><button class="btn btn-sm btn-navy"><i class="bi bi-box-arrow-in-left"></i> Return book</button></form></td></tr>
+<tr th:if="${#lists.isEmpty(rows)}"><td colspan="9" class="text-center text-muted py-4">No overdue books. Everything is on time.</td></tr>
+</tbody></table></div></div></main></div></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body><div class="shell"><aside th:replace="~{fragments :: adminSidebar('dashboard')}"></aside>
+<main class="has-hero">
+<div class="hero"><h1 class="h3">Welcome back, <span th:text="${session.account.username}">user</span></h1><p>Here is what is happening in the library today.</p></div>
+<div th:replace="~{fragments :: flash}"></div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg"><div class="stat"><i class="bi bi-journal-text"></i><div><b th:text="${totalBooks}">0</b>Total copies</div></div></div>
+  <div class="col-6 col-lg"><div class="stat"><i class="bi bi-check2-circle"></i><div><b th:text="${availableBooks}">0</b>Available</div></div></div>
+  <div class="col-6 col-lg"><div class="stat"><i class="bi bi-box-arrow-right"></i><div><b th:text="${borrowedBooks}">0</b>Borrowed</div></div></div>
+  <div class="col-6 col-lg"><div class="stat"><i class="bi bi-exclamation-triangle"></i><div><b th:text="${overdue}">0</b>Overdue</div></div></div>
+  <div class="col-6 col-lg"><div class="stat"><i class="bi bi-cash-coin"></i><div><b th:text="'₱' + ${#numbers.formatDecimal(finesDue,1,0)}">0</b>Fines due</div></div></div>
+  <div class="col-6 col-lg"><div class="stat"><i class="bi bi-people"></i><div><b th:text="${borrowerCount}">0</b>Borrowers</div></div></div>
+</div>
+<div class="quick-actions">
+  <a href="/admin/borrow"><i class="bi bi-box-arrow-right"></i><span>Borrow a book<small>Record a new loan</small></span></a>
+  <a href="/admin/returns"><i class="bi bi-box-arrow-in-left"></i><span>Return a book<small>Check in and settle fines</small></span></a>
+  <a href="/admin/books"><i class="bi bi-journal-plus"></i><span>Manage books<small>Add titles and covers</small></span></a>
+  <a href="/admin/borrowers"><i class="bi bi-person-plus"></i><span>Borrowers<small>Register and review</small></span></a>
+</div>
+<div class="panel"><h2 class="h5 mb-3">Recent activity</h2>
+<div class="table-responsive"><table class="table align-middle mb-0">
+<thead><tr><th>Book</th><th>Borrower</th><th>Borrowed</th><th>Due</th><th>Status</th></tr></thead><tbody>
+<tr th:each="t : ${recent}"><td th:text="${t.book.title}"></td><td th:text="${t.borrower.fullName}"></td><td th:text="${t.borrowDate}"></td><td th:text="${t.expectedReturnDate}"></td>
+<td><span class="badge" th:classappend="'badge-'+${t.displayStatus}" th:text="${t.displayStatus}"></span></td></tr>
+<tr th:if="${#lists.isEmpty(recent)}"><td colspan="5" class="text-center text-muted py-4">No transactions yet. Use Borrow books to record one.</td></tr>
+</tbody></table></div></div></main></div></body></html>
